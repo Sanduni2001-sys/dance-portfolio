@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+target/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Sensitive files
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.jks
+mysql-init.txt
+mysql-init.sql
+password-reset.sql
+
+# Backend local configuration
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp

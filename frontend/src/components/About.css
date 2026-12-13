@@ -1,0 +1,270 @@
+/* =================================
+   ABOUT THE ARTIST
+================================= */
+
+.about-section {
+  position: relative;
+  padding: 110px 6%;
+  background: #080808;
+  color: #f5f0e8;
+}
+
+.about-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Section Label */
+
+.about-section-label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+  margin-bottom: 60px;
+
+  border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+
+  color: #c9a66b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.about-section-label span:first-child {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+/* Two Column Layout */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 100px);
+}
+
+/* Artist Portrait */
+
+.about-visual {
+  position: relative;
+  padding: 12px;
+  border: 1px solid rgba(201, 166, 107, 0.3);
+}
+
+.about-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: radial-gradient(
+    ellipse at center,
+    #30271c,
+    #141210 60%,
+    #080808
+  );
+}
+
+.about-image span {
+  font-family: Georgia, serif;
+  font-size: clamp(60px, 10vw, 150px);
+  color: rgba(201, 166, 107, 0.45);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-image-caption {
+  padding: 20px 5px 8px;
+  text-align: center;
+  color: #c9a66b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* Biography */
+
+.about-subtitle {
+  display: block;
+  color: #c9a66b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.about-title {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(42px, 5.8vw, 90px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 30px;
+}
+
+.about-title span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c9a66b;
+}
+
+.about-description {
+  max-width: 600px;
+  color: #bcb8b0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* Career Highlights */
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+
+  margin-top: 35px;
+  padding: 30px 0;
+
+  border-top: 1px solid rgba(201, 166, 107, 0.25);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-stat strong {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 400;
+  line-height: 1;
+  color: #c9a66b;
+}
+
+.about-stat span {
+  color: #bcb8b0;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Discover Button */
+
+.about-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+
+  margin-top: 30px;
+  padding: 15px 25px;
+
+  border: 1px solid #c9a66b;
+  color: #c9a66b;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.about-button:hover {
+  background: #c9a66b;
+  color: #080808;
+}
+
+.about-button:focus-visible {
+  outline: 2px solid #c9a66b;
+  outline-offset: 5px;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+  .about-section {
+    padding: 70px 6%;
+  }
+
+  .about-section-label {
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+    padding-bottom: 18px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .about-visual {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .about-image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-subtitle {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+  }
+
+  .about-title {
+    font-size: clamp(36px, 10vw, 65px);
+    margin-bottom: 25px;
+  }
+
+  .about-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-stats {
+    gap: 15px;
+    padding: 25px 0;
+  }
+
+  .about-stat strong {
+    font-size: 44px;
+  }
+
+  .about-stat span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .about-button {
+    width: 100%;
+    background: #c9a66b;
+    color: #080808;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-button {
+    transition: none;
+  }
+}

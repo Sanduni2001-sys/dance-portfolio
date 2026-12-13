@@ -1,0 +1,552 @@
+/* Cinematic Scroll Area */
+
+.hero-scroll {
+  position: relative;
+  height: 400svh;
+  background: #080808;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  --scroll-progress: 0%;
+}
+
+/* Premium Background */
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #30271c 0%,
+    #141210 40%,
+    #080808 75%
+  );
+  z-index: 0;
+}
+
+/* Main Brand Typography */
+
+.hero-brand {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  text-align: center;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: block;
+  color: var(--accent-color);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(65px, 15vw, 230px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -2px;
+  color: #eee8df;
+}
+
+.hero-headline span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c9a66b;
+}
+
+/* Cinematic Video Layer */
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-visual video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: screen;
+}
+
+/* Artist Information */
+
+.hero-left,
+.hero-right {
+  position: absolute;
+  bottom: 13%;
+  width: 26%;
+  z-index: 3;
+}
+
+.hero-left {
+  left: 5%;
+  text-align: left;
+}
+
+.hero-right {
+  right: 5%;
+  text-align: right;
+}
+
+.hero-label {
+  display: block;
+  color: var(--accent-color);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.artist-name {
+  font-family: Arial, sans-serif;
+  font-size: clamp(20px, 3vw, 46px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #f5f0e8;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.hero-left p {
+  color: #bcb8b0;
+  font-size: 13px;
+}
+
+.artist-role {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  color: #ded8ce;
+  margin-bottom: 20px;
+}
+
+/* Premium Booking Button */
+
+.hero-button {
+  display: inline-block;
+  padding: 14px 20px;
+  border: 1px solid #c9a66b;
+  color: #c9a66b;
+  background: rgba(8, 8, 8, 0.5);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.hero-button:hover {
+  background: #c9a66b;
+  color: #080808;
+}
+
+.hero-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Scroll Indicator */
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #c9a66b;
+  font-size: 9px;
+  letter-spacing: 3px;
+  z-index: 4;
+}
+
+/* Gold Progress Bar */
+
+.hero-progress {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  height: 5px;
+  width: var(--scroll-progress);
+  background: #c9a66b;
+  z-index: 999;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 900px) {
+
+  .hero-brand {
+    top: 7%;
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+  }
+
+  .hero-headline {
+    font-size: clamp(50px, 15vw, 130px);
+    letter-spacing: -1px;
+  }
+
+  .hero-visual {
+    inset: 18% 0 25%;
+  }
+
+  .hero-left {
+    left: 5%;
+    bottom: 23%;
+    width: 90%;
+    text-align: center;
+  }
+
+  .hero-right {
+    right: 5%;
+    bottom: 7%;
+    width: 90%;
+    text-align: center;
+  }
+
+  .artist-name {
+    font-size: clamp(22px, 5vw, 36px);
+  }
+
+  .hero-label {
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+
+  .artist-role {
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .hero-button {
+    padding: 10px 16px;
+    font-size: 9px;
+  }
+
+  .scroll-indicator {
+    bottom: 10px;
+    font-size: 7px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll {
+    height: 100svh;
+  }
+}
+/* Fix Cinematic Video Layer */
+
+.hero-visual {
+  background: transparent;
+  mix-blend-mode: screen;
+}
+
+.hero-visual video {
+  mix-blend-mode: normal;
+  background: transparent;
+}
+
+.hero-brand {
+  z-index: 1;
+}
+
+.hero-visual {
+  z-index: 2;
+}
+
+.hero-left,
+.hero-right {
+  z-index: 3;
+}
+/* Split Cinematic Typography */
+
+.hero-visual {
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+.hero-visual video {
+  mix-blend-mode: normal;
+  filter: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero-brand {
+  top: 8%;
+  width: 100%;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.hero-headline {
+  position: absolute;
+  top: 27svh;
+  left: 4%;
+  width: 92%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: clamp(40px, 8vw, 140px);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.hero-headline span {
+  display: block;
+  font-size: 0.8em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c9a66b;
+}
+
+.hero-left,
+.hero-right {
+  z-index: 3;
+  bottom: 16%;
+}
+
+.hero-brand {
+  pointer-events: none;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 900px) {
+
+  .hero-headline {
+    top: 12svh;
+    left: 4%;
+    width: 92%;
+    font-size: clamp(30px, 9vw, 70px);
+    letter-spacing: -1px;
+  }
+
+  .hero-visual {
+    inset: 20% 0 30%;
+  }
+
+  .hero-left {
+    bottom: 24%;
+  }
+
+  .hero-right {
+    bottom: 7%;
+  }
+}
+/* Professional Mobile Hero */
+
+@media (max-width: 900px) {
+
+  .hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      auto minmax(0, 1fr) auto auto auto;
+
+    gap: 8px;
+    height: 100svh;
+    padding: 12px 14px 86px;
+
+    background: #080808;
+  }
+
+  /* Background */
+
+  .hero-background {
+    background: radial-gradient(
+      ellipse at center,
+      #211b14 0%,
+      #080808 75%
+    );
+  }
+
+  /* BONE BREAKER Typography */
+
+  .hero-brand {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    grid-row: 1;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .hero-headline {
+    position: static;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    font-size: clamp(36px, 14vw, 75px);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .hero-headline span {
+    font-size: 0.8em;
+    -webkit-text-stroke: 1px #c9a66b;
+  }
+
+  /* Large Cinematic Video */
+
+  .hero-visual {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+
+    mix-blend-mode: normal;
+  }
+
+  .hero-visual video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    mix-blend-mode: normal;
+    filter: none;
+  }
+
+  /* Artist Name */
+
+  .hero-left {
+    position: relative;
+    inset: auto;
+    grid-row: 3;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    color: #c9a66b;
+  }
+
+  .artist-name {
+    font-size: clamp(22px, 6vw, 32px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+  }
+
+  .hero-left p {
+    font-size: 11px;
+    color: #bcb8b0;
+  }
+
+  /* Professional Details */
+
+  .hero-right {
+    position: relative;
+    inset: auto;
+    grid-row: 4;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-right .hero-label {
+    display: none;
+  }
+
+  .artist-role {
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  /* Premium Gold Button */
+
+  .hero-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 340px;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 12px 16px;
+
+    background: #c9a66b;
+    color: #080808;
+    border: 1px solid #c9a66b;
+    border-radius: 3px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .hero-button:hover {
+    background: #f5f0e8;
+    color: #080808;
+  }
+
+  /* Scroll Indicator */
+
+  .scroll-indicator {
+    position: relative;
+    inset: auto;
+    transform: none;
+    grid-row: 5;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+    gap: 3px;
+  }
+
+  /* Gold Progress Bar */
+
+  .hero-progress {
+    bottom: 74px;
+    height: 4px;
+    z-index: 999;
+  }
+}
